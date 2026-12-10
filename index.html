@@ -3,136 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#101a2b">
-<title>官途：中国地方治理模拟器</title>
+<meta name="theme-color" content="#10243b">
+<title>官途 V2.0｜县域治理模拟器</title>
 <style>
-:root{--bg:#0b1220;--panel:#121e31;--panel2:#18263c;--line:#2a3a52;--gold:#d6b36a;--text:#edf2f8;--muted:#9aabc0;--green:#69c49a;--red:#e17d7d;--blue:#80aee8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172842 0,#0b1220 58%);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-button{font:inherit;color:inherit}.app{max-width:900px;margin:auto;padding:14px 13px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 15px;border-bottom:1px solid var(--line)}.brand{font-size:12px;letter-spacing:2px;color:var(--gold)}h1{font-size:22px;margin:2px 0 0;letter-spacing:1px}.topright{text-align:right;color:var(--muted);font-size:12px}.topright strong{display:block;color:var(--text);font-size:14px}
-.hero{margin:15px 0;background:linear-gradient(120deg,#1b2b42,#172338 65%,#25334a);border:1px solid #35465d;border-radius:14px;padding:16px;position:relative;overflow:hidden}.hero:after{content:"政";position:absolute;right:14px;top:-22px;font-family:serif;font-size:116px;color:#ffffff08}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}.hero h2{font-size:19px;margin:5px 0 4px}.hero p{margin:0;color:#b8c6d8;font-size:13px;max-width:620px}.herofoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.pill{border:1px solid #52647b;background:#ffffff08;border-radius:99px;padding:4px 9px;font-size:11px;color:#c8d4e3}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:12px}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:23px;font-weight:700;margin:3px 0}.metric .delta{font-size:11px;color:var(--muted)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}
-.section{margin-top:18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.sectionhead h3{font-size:15px;margin:0;letter-spacing:.5px}.sectionhead span{font-size:11px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
-.info{color:var(--muted);font-size:12px}.progressrow{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 5px}.bar{height:7px;background:#26364d;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b89550,#e0c47e)}
-.actiongrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{background:#19283e;border:1px solid #344761;border-radius:11px;text-align:left;padding:12px;min-height:108px;cursor:pointer;transition:.15s}.action:active{transform:scale(.98);background:#233751}.action .ico{font-size:20px}.action b{display:block;font-size:13px;margin:5px 0 3px}.action small{display:block;color:var(--muted);font-size:11px;line-height:1.4}
-.primary{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#b58d47,#e0c47e);color:#172033;font-weight:800;padding:13px;margin-top:12px;cursor:pointer}.secondary{border:1px solid var(--line);background:#1a2940;border-radius:9px;padding:8px 11px;font-size:12px;cursor:pointer}.tabs{display:flex;gap:6px;overflow:auto;padding:3px 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);background:#111d30;color:var(--muted);border-radius:99px;padding:7px 12px;font-size:12px}.tab.active{color:#1a2435;background:var(--gold);border-color:var(--gold);font-weight:700}
-.log{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #26364b}.log:last-child{border:0}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}.log b{font-size:12px}.log p{margin:2px 0 0;color:var(--muted);font-size:12px}
-.overlay{position:fixed;inset:0;background:#050a12c9;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.overlay.show{display:flex}.modal{width:min(100%,620px);max-height:88vh;overflow:auto;background:#132137;border:1px solid #3a4b64;border-radius:17px;padding:18px;box-shadow:0 20px 70px #0009}.modal h2{font-size:18px;margin:4px 0 8px}.modal p{color:#b3c1d2;font-size:13px}.choice{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;background:#1c2d45;border:1px solid #3a4d66;border-radius:10px;cursor:pointer}.choice b{display:block;font-size:13px}.choice small{color:var(--muted);font-size:11px}.choice:active{background:#2a405d}.close{float:right;background:none;border:0;color:var(--muted);font-size:20px}
-select,input{background:#0d192b;border:1px solid #40516a;border-radius:8px;color:var(--text);padding:9px;font:inherit;width:100%;margin:5px 0 10px}
-.footer{color:#71839b;font-size:10px;text-align:center;margin:20px 0 0}.notice{background:#172b35;border:1px solid #31584b;color:#a9d6bf;padding:10px;border-radius:10px;font-size:11px;margin-top:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.actiongrid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:22px}.hero h2{font-size:22px}}
+:root{--bg:#eef2f6;--paper:#fff;--navy:#10243b;--navy2:#183653;--blue:#2865a6;--blue2:#eaf2fb;--ink:#1d2b3a;--muted:#718096;--line:#dce4ec;--gold:#b78a3b;--green:#25815c;--red:#b84c4c;--shadow:0 8px 28px #1c355012}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:0 14px}.mast{background:linear-gradient(115deg,#10243b,#1c4569);color:#fff;padding:15px 0 18px}.mastrow{display:flex;justify-content:space-between;gap:10px;align-items:center}.brand{font-size:10px;letter-spacing:2px;color:#c4d5e8}.mast h1{font-size:21px;margin:2px 0;font-weight:750}.date{text-align:right;font-size:12px;color:#d5e2ef}.date b{display:block;color:white;font-size:14px}.subline{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:11px;padding:4px 9px;border:1px solid #ffffff35;border-radius:20px;color:#e3edf7;background:#ffffff0d}
+.nav{display:flex;gap:7px;overflow:auto;padding:12px 0 3px;scrollbar-width:none}.nav button{flex:none;border:1px solid var(--line);background:#fff;color:#526477;border-radius:8px;padding:8px 12px;font-size:12px}.nav button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+main{padding-top:13px}.view{display:none}.view.active{display:block}.welcome{background:linear-gradient(120deg,#fff,#f4f8fc);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);margin-bottom:13px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--blue);font-weight:700}.welcome h2{font-size:19px;margin:5px 0}.welcome p{margin:0;color:var(--muted);font-size:12px;max-width:720px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric,.card{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px;box-shadow:var(--shadow)}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:23px;font-weight:750;color:var(--navy);margin:2px 0}.metric .hint{font-size:10px;color:var(--muted)}.section{margin:15px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sectionhead h3{font-size:14px;margin:0}.muted{color:var(--muted);font-size:11px}.bar{height:7px;border-radius:9px;background:#e7edf3;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3978b8,#6ca4d5);border-radius:9px}.actiongrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{border:1px solid var(--line);background:#fff;border-radius:11px;text-align:left;padding:12px;min-height:94px;box-shadow:var(--shadow)}.action:active{background:var(--blue2)}.action .ico{font-size:19px}.action b{display:block;margin:4px 0 2px;font-size:13px}.action small{color:var(--muted);font-size:10px;line-height:1.4;display:block}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:var(--ink);font-size:12px}.btn.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:700}.btn.dark{background:var(--navy);color:white;border-color:var(--navy)}.btn.warn{color:var(--red);border-color:#e7caca}.btn.full{width:100%;padding:11px}.btn:disabled{opacity:.45;cursor:not-allowed}.progress{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;margin:10px 0 5px;font-size:11px}.log{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:9px}.log:last-child{border:0}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:6px;flex:none}.log b{font-size:12px}.log p{font-size:11px;color:var(--muted);margin:2px 0 0}.tag{display:inline-block;padding:2px 7px;border-radius:20px;background:#edf3f8;color:#49627b;font-size:10px;margin-right:4px}.tag.good{background:#e8f5ef;color:var(--green)}.tag.bad{background:#faeeee;color:var(--red)}.two{display:grid;grid-template-columns:1fr;gap:10px}.listrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.listrow:last-child{border:0}.listrow span:last-child{text-align:right;color:var(--muted)}.org{border-left:3px solid #9bb9d5;padding:7px 10px;margin:8px 0;background:#f7f9fc;border-radius:0 8px 8px 0}.org b{font-size:12px}.org p{margin:2px 0 0;color:var(--muted);font-size:11px}.choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px;margin-top:8px}.choice b{display:block;font-size:12px}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.choice.selected{border-color:var(--blue);background:var(--blue2)}.field{margin:9px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}.field textarea{min-height:70px;resize:vertical}.modalback{display:none;position:fixed;inset:0;background:#081321aa;z-index:20;align-items:flex-end;justify-content:center;padding:10px}.modalback.show{display:flex}.modal{width:min(100%,650px);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:17px;box-shadow:0 20px 70px #0004}.modal h2{font-size:18px;margin:4px 0}.modal p{color:var(--muted);font-size:12px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;font-size:23px;color:var(--muted)}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.bottominner{width:min(100%,700px);display:flex;gap:8px}.bottominner button{flex:1}.notice{font-size:10px;color:var(--muted);text-align:center;padding:16px 0}.empty{color:var(--muted);font-size:12px;padding:12px 0}
+@media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.actiongrid{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}.mast h1{font-size:24px}.shell{padding:0 22px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><div><div class="brand">POLITICAL GOVERNANCE SIMULATOR</div><h1>官途 · 中国地方治理</h1></div><div class="topright"><strong id="dateTop">2026年 · 第一季度</strong><span id="rankTop">基层公务员</span></div></header>
-<section class="hero"><div class="eyebrow">CAREER & GOVERNANCE · 第一章</div><h2 id="heroTitle">从基层开始，理解治理的复杂性</h2><p id="heroDesc">你的每项决策都会影响财政、民生、发展与组织信任。政绩并非单一数字，短期成绩也可能带来长期成本。</p><div class="herofoot"><span class="pill" id="locationPill">华东 · 临江市 · 青河县</span><span class="pill" id="jobPill">乡镇综合办 · 科员</span><span class="pill" id="difficultyPill">标准难度</span></div></section>
-<div class="grid" id="metrics"></div>
-<section class="section"><div class="sectionhead"><h3>本季度治理重点</h3><span id="quarterHint">每季度可采取两项行动</span></div><div class="panel"><div class="progressrow"><span>年度综合治理评价</span><b id="scoreText">62 / 100</b></div><div class="bar"><i id="scoreBar" style="width:62%"></i></div><div class="progressrow"><span>晋升考核进度</span><b id="careerText">0 / 4 个季度</b></div><div class="bar"><i id="careerBar" style="width:0%"></i></div><p class="info" id="quarterStatus">先了解辖区情况，再决定政策优先级。</p></div></section>
-<section class="section"><div class="sectionhead"><h3>行政决策</h3><span id="actionRemain">剩余行动：2</span></div><div class="actiongrid">
-<button class="action" onclick="openAction('economy')"><span class="ico">🏗️</span><b>产业与就业</b><small>招商、产业升级、就业支持与营商环境</small></button>
-<button class="action" onclick="openAction('livelihood')"><span class="ico">🏥</span><b>民生公共服务</b><small>教育、医疗、住房与社会保障</small></button>
-<button class="action" onclick="openAction('finance')"><span class="ico">💴</span><b>财政与预算</b><small>税源培育、预算约束、债务风险</small></button>
-<button class="action" onclick="openAction('supervision')"><span class="ico">⚖️</span><b>监督与行政效能</b><small>审计、公开、绩效评估与纠偏</small></button>
-<button class="action" onclick="openAction('environment')"><span class="ico">🌱</span><b>生态与安全</b><small>污染治理、生产安全与韧性建设</small></button>
-<button class="action" onclick="openAction('personnel')"><span class="ico">👥</span><b>干部队伍建设</b><small>培训、轮岗、考核与群众评价</small></button>
-<button class="action" onclick="openReport()"><span class="ico">📊</span><b>工作报告</b><small>查看指标变化、政策记录与年度评价</small></button>
-<button class="action" onclick="openMap()"><span class="ico">🗺️</span><b>辖区概况</b><small>查看行政层级、人口与主要矛盾</small></button>
-</div><button class="primary" onclick="nextQuarter()">结束本季度 · 推进时间 →</button></section>
-<section class="section"><div class="sectionhead"><h3>政务简报</h3><span>近期动态</span></div><div class="panel" id="logs"></div></section>
-<section class="section"><div class="sectionhead"><h3>仕途档案</h3><button class="secondary" onclick="openCareer()">查看晋升路径</button></div><div class="panel" id="careerPanel"></div></section>
-<div class="notice">本作是虚构的公共行政与政策治理模拟游戏。地名、人物和事件均为虚构，不对应现实个人或具体机构。</div>
-<div class="footer">官途 v0.1 · 单机试玩版 · 自动保存在本设备浏览器</div>
+<header class="mast"><div class="shell">
+ <div class="mastrow"><div><div class="brand">COUNTY GOVERNANCE SIMULATOR · V2.0</div><h1>官途｜县域治理模拟器</h1></div><div class="date"><b id="dateTop">2026年 · 第一季度</b><span id="rankTop">乡镇综合办 · 科员</span></div></div>
+ <div class="subline"><span class="chip" id="nameChip">玩家：林知远</span><span class="chip" id="placeChip">东江省 · 临江市 · 青河县</span><span class="chip">标准难度</span></div>
+</div></header>
+<div class="shell">
+<nav class="nav" id="nav">
+ <button class="active" data-view="home">总览</button><button data-view="policy">政策决策</button><button data-view="org">组织架构</button><button data-view="economy">经济财政</button><button data-view="people">干部考核</button><button data-view="records">政务档案</button><button data-view="settings">个人设置</button>
+</nav>
+<main>
+<section class="view active" id="view-home">
+ <div class="welcome"><div class="eyebrow">PUBLIC ADMINISTRATION · 任期治理</div><h2 id="greeting">从基层岗位开始你的治理实践</h2><p>治理不是单项指标竞赛。政策效果受到预算约束、部门执行能力、利益分配、公众反馈与监督程序共同影响。</p></div>
+ <div class="grid" id="metrics"></div>
+ <div class="section card"><div class="sectionhead"><h3>本年度综合治理评价</h3><b id="scoreText">60 / 100</b></div><div class="bar"><i id="scoreBar" style="width:60%"></i></div><div class="progress"><span>本岗位任期进度</span><b id="tenureText">0 / 4 季度</b></div><div class="bar"><i id="tenureBar" style="width:0%"></i></div><p class="muted" id="quarterStatus">每季度有两项主要行动。重大事项可能需要部门会商或人大监督程序。</p></div>
+ <div class="section"><div class="sectionhead"><h3>本季度工作入口</h3><span class="muted" id="actionsLeft">剩余行动：2</span></div><div class="actiongrid">
+ <button class="action" onclick="openPolicy('economy')"><span class="ico">🏭</span><b>产业与就业</b><small>产业结构、企业经营、就业与营商环境</small></button>
+ <button class="action" onclick="openPolicy('livelihood')"><span class="ico">🏥</span><b>公共服务</b><small>教育、医疗、住房、养老与社会保障</small></button>
+ <button class="action" onclick="openPolicy('budget')"><span class="ico">💼</span><b>预算与债务</b><small>财政收入、支出结构、债务和项目绩效</small></button>
+ <button class="action" onclick="openPolicy('environment')"><span class="ico">🌿</span><b>生态与安全</b><small>污染治理、生产安全、应急准备</small></button>
+ <button class="action" onclick="openPolicy('organization')"><span class="ico">🏛️</span><b>组织协调</b><small>部门协同、基层负担、干部能力</small></button>
+ <button class="action" onclick="openPolicy('supervision')"><span class="ico">⚖️</span><b>监督与公开</b><small>预算审查、审计整改、政务公开</small></button>
+ </div><button class="btn primary full" style="margin-top:10px" onclick="advanceQuarter()">结束本季度并结算 →</button></div>
+ <div class="section card"><div class="sectionhead"><h3>县域政务简报</h3><span class="muted">事件与反馈</span></div><div id="logs"></div></div>
+</section>
+<section class="view" id="view-policy">
+ <div class="welcome"><div class="eyebrow">POLICY ROOM</div><h2>政策决策与利益权衡</h2><p>每项政策都有直接成本、执行条件和分配后果。请结合当前指标与部门意见作出选择。</p></div>
+ <div class="grid" id="policyMetrics"></div>
+ <div class="section card"><div class="sectionhead"><h3>待处理议题</h3><span class="muted">按季度刷新</span></div><div id="issueBox"></div></div>
+</section>
+<section class="view" id="view-org">
+ <div class="welcome"><div class="eyebrow">INSTITUTIONAL MAP</div><h2>县域组织架构</h2><p>各组织具有不同的职责来源与权限边界。模拟中的党委领导、政府行政执行、人大监督与司法机关依法履职相互区分。</p></div>
+ <div class="two">
+ <div class="card"><h3>党政与行政体系</h3>
+  <div class="org"><b>县委及其工作机构</b><p>统筹重大方向、协调重要事项；不替代政府法定行政程序。</p></div>
+  <div class="org"><b>县人民政府</b><p>执行法律法规和上级决定，编制预算、组织公共服务与经济管理。</p></div>
+  <div class="org"><b>政府办公室</b><p>综合协调、督查督办、信息报送与会议组织。</p></div>
+  <div class="org"><b>发展改革部门</b><p>发展规划、重大项目统筹、投资管理与经济监测。</p></div>
+  <div class="org"><b>财政部门</b><p>预算编制执行、财政收支管理、政府债务风险监测。</p></div>
+  <div class="org"><b>人力资源与社会保障部门</b><p>就业服务、社会保险、劳动关系与人才政策。</p></div>
+ </div>
+ <div class="card"><h3>监督、代表与司法体系</h3>
+  <div class="org"><b>县人民代表大会</b><p>依法选举、审议决定重大事项、审查批准预算和报告。</p></div>
+  <div class="org"><b>县人大常委会</b><p>闭会期间依法监督政府工作、预算执行及规范性文件等事项。</p></div>
+  <div class="org"><b>县政协</b><p>政治协商、民主监督、参政议政，提出意见建议。</p></div>
+  <div class="org"><b>纪委监委</b><p>依规依纪依法开展监督检查、审查调查与监察工作。</p></div>
+  <div class="org"><b>审计机关</b><p>依法审计财政收支、公共资金和重大项目。</p></div>
+  <div class="org"><b>法院与检察院</b><p>依法独立行使审判权、检察权，履行司法职能。</p></div>
+ </div></div>
+ <div class="section card"><h3>本季度组织意见</h3><div id="orgFeedback"></div></div>
+</section>
+<section class="view" id="view-economy">
+ <div class="welcome"><div class="eyebrow">ECONOMY & PUBLIC FINANCE</div><h2>经济运行与财政约束</h2><p>采用简化的存量—流量模型：政策支出影响当期预算，投资与就业影响后续产出，债务积累提高未来偿付压力。指标为游戏模型，不是现实统计数据。</p></div>
+ <div class="grid" id="econMetrics"></div>
+ <div class="two section"><div class="card"><h3>财政结构（模拟）</h3><div id="budgetBreakdown"></div></div><div class="card"><h3>经济运行逻辑</h3><div class="listrow"><span>产业投资</span><span>影响资本形成，存在建设周期与回报不确定性</span></div><div class="listrow"><span>就业与收入</span><span>影响消费需求、社保缴费和民生评价</span></div><div class="listrow"><span>公共服务</span><span>形成长期人力资本与社会韧性</span></div><div class="listrow"><span>债务负担</span><span>挤压未来财政空间，存在偿债与再融资风险</span></div></div></div>
+</section>
+<section class="view" id="view-people">
+ <div class="welcome"><div class="eyebrow">PERSONNEL & ACCOUNTABILITY</div><h2>干部考核与领导责任</h2><p>考核不能只看增长速度。模拟纳入群众反馈、预算纪律、依法行政、政策执行质量、生态与公共服务，并区分集体责任和岗位责任。</p></div>
+ <div class="two">
+ <div class="card"><h3>你的年度考核</h3><div id="myAssessment"></div></div>
+ <div class="card"><h3>上级领导评价</h3><div id="leaderAssessment"></div></div>
+ </div>
+ <div class="section card"><h3>责任链条与程序</h3><div class="listrow"><span>目标责任</span><span>任期目标分解到部门与岗位</span></div><div class="listrow"><span>过程监督</span><span>定期督查、预算执行监测与群众反馈</span></div><div class="listrow"><span>结果评价</span><span>定量指标与实地核验、第三方评价结合</span></div><div class="listrow"><span>责任认定</span><span>核实职责权限、主观过错、因果关系与程序依据</span></div><div class="listrow"><span>整改复核</span><span>明确期限、责任单位和复核标准，避免只追求材料留痕</span></div><button class="btn primary full" onclick="openAssessment()">提交季度工作报告</button></div>
+</section>
+<section class="view" id="view-records">
+ <div class="welcome"><div class="eyebrow">GOVERNMENT RECORDS</div><h2>政策档案与会议纪要</h2><p>记录政策选择、部门意见、预算变化和考核反馈，方便追溯长期后果。</p></div>
+ <div class="section card"><h3>政策执行档案</h3><div id="history"></div></div>
+ <div class="section card"><h3>重大事项会议记录</h3><div id="meetings"></div></div>
+</section>
+<section class="view" id="view-settings">
+ <div class="welcome"><div class="eyebrow">PLAYER PROFILE</div><h2>个人档案与游戏设置</h2><p>可修改角色资料与模拟参数。角色背景会影响初始资源与部分事件，不代表现实中的任何个人。</p></div>
+ <div class="card">
+  <div class="field"><label>角色姓名</label><input id="setName" maxlength="12" value="林知远"></div>
+  <div class="two"><div class="field"><label>年龄</label><input id="setAge" type="number" min="18" max="60" value="28"></div><div class="field"><label>学历</label><select id="setEdu"><option>本科</option><option>硕士</option><option>博士</option><option>大专</option></select></div></div>
+  <div class="field"><label>专业背景</label><select id="setMajor"><option>公共管理</option><option>经济学</option><option>法学</option><option>社会学</option><option>工程技术</option><option>农学</option></select></div>
+  <div class="field"><label>初始经历</label><select id="setOrigin"><option value="基层历练">基层历练</option><option value="专业技术">专业技术</option><option value="综合部门">综合部门</option></select></div>
+  <button class="btn primary full" onclick="saveProfile()">保存个人设置</button>
+  <div class="section"><h3>模拟设置</h3><div class="field"><label>事件频率</label><select id="eventRate"><option value="normal">标准</option><option value="high">较高</option></select></div><div class="field"><label>经济波动</label><select id="volatility"><option value="normal">标准</option><option value="low">温和</option><option value="high">明显</option></select></div><button class="btn full" onclick="saveOptions()">保存模拟设置</button></div>
+  <div class="section"><button class="btn warn full" onclick="resetGame()">重置全部存档</button></div>
+ </div>
+</section>
+</main>
+<div class="notice">虚构公共治理模拟作品。所有人物、地区、数据及事件均为虚构；指标为教学性简化模型，不构成现实政策建议。</div>
 </div>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="bottom"><div class="bottominner"><button class="btn" onclick="showView('home')">返回总览</button><button class="btn primary" onclick="advanceQuarter()">季度结算 →</button></div></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 <script>
-const defaults={year:2026,q:1,actions:2,rank:0,quartersInRank:0,score:62,approval:58,trust:55,gdp:6.2,employment:91,fiscal:64,debt:28,services:57,environment:61,integrity:68,population:42,logs:[],history:[],lastChanges:{},policyCount:0};
+const base={year:2026,q:1,actions:2,rank:0,tenure:0,score:60,approval:58,trust:55,gdp:5.2,employment:72,fiscal:62,debt:31,services:56,environment:63,integrity:67,budget:100,population:42,logs:[],history:[],meetings:[],last:{},policyCount:0,name:"林知远",age:28,edu:"本科",major:"公共管理",origin:"基层历练",eventRate:"normal",volatility:"normal",issueDone:false};
 let S=load();
-const ranks=["乡镇综合办·科员","乡镇副职·副科级","县直部门·正科级","县政府副职·副处级","县政府主要负责人·正处级","地级市部门负责人·正处级","地级市副职·副厅级","地级市主要负责人·正厅级","省级部门负责人·正厅级","省级领导·副部级","省级主要负责人·正部级","中央部委领导"];
-const rankNames=["科员","副科级","正科级","副处级","正处级","正处级","副厅级","正厅级","正厅级","副部级","正部级","中央部委领导"];
-const locations=["青河县·溪桥镇","青河县政府","临江市发展改革部门","临江市政府","临江市政府","临江市政府","临江市政府","临江市政府","东江省政府","东江省政府","东江省政府","中央部委"];
-const metricDefs=[["approval","群众满意度","%","approval"],["trust","组织信任度","%","trust"],["gdp","地区经济增速","%","gdp"],["employment","就业稳定指数","%","employment"],["fiscal","财政健康度","/100","fiscal"],["debt","债务压力","/100","debt"],["services","公共服务水平","/100","services"],["environment","生态环境指数","/100","environment"],["integrity","廉洁与规范指数","/100","integrity"]];
-function load(){try{let x=JSON.parse(localStorage.getItem("guantu_save"));return x?{...structuredClone(defaults),...x}:structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
-function save(){try{localStorage.setItem("guantu_save",JSON.stringify(S))}catch(e){}}
-function clamp(v){return Math.max(0,Math.min(100,v))}
-function addLog(title,desc){S.logs.unshift({title,desc,date:`${S.year}年Q${S.q}`});S.logs=S.logs.slice(0,8)}
+const ranks=["乡镇综合办·科员","乡镇副职·副科级","县直部门·科员","县直部门·副科级","县直部门·正科级","县政府部门副职·副科级","县政府部门负责人·正科级","县政府副职·副处级","县政府主要负责人·正处级"];
+const metricDefs=[["approval","群众满意度","分"],["trust","组织信任度","分"],["gdp","经济增速","%"],["employment","就业稳定","分"],["fiscal","财政健康","分"],["debt","债务压力","分"],["services","公共服务","分"],["environment","生态环境","分"],["integrity","依法行政与廉洁","分"]];
+function load(){try{let x=JSON.parse(localStorage.getItem("guantu_v2"));return x?{...structuredClone(base),...x}:structuredClone(base)}catch(e){return structuredClone(base)}}
+function save(){try{localStorage.setItem("guantu_v2",JSON.stringify(S))}catch(e){}}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function score(){return Math.round(S.approval*.16+S.trust*.10+S.gdp*2.3+S.employment*.12+S.fiscal*.13+(100-S.debt)*.08+S.services*.12+S.environment*.08+S.integrity*.10)}
+function addLog(title,desc){S.logs.unshift({title,desc,date:`${S.year}年Q${S.q}`});S.logs=S.logs.slice(0,12)}
+function metricHTML(keys){return keys.map(k=>{let d=metricDefs.find(x=>x[0]===k);let v=S[k];return `<div class="metric"><div class="label">${d[1]}</div><div class="value">${Number(v).toFixed(k==="gdp"?1:0)}<small style="font-size:10px;color:#718096"> ${d[2]}</small></div><div class="hint">${k==="debt"?(v>65?"风险偏高":v<35?"压力可控":"需持续关注"):v>=70?"相对良好":v<40?"需要整改":"保持观察"}</div></div>`}).join("")}
 function render(){
- document.getElementById("dateTop").textContent=`${S.year}年 · 第${["一","二","三","四"][S.q-1]}季度`;
- document.getElementById("rankTop").textContent=rankNames[S.rank];
- document.getElementById("locationPill").textContent="东江省 · 临江市 · "+(S.rank===0?"青河县·溪桥镇":S.rank<4?"青河县":S.rank<8?"临江市":"东江省");
- document.getElementById("jobPill").textContent=ranks[S.rank];
- document.getElementById("metrics").innerHTML=metricDefs.map(([k,n,u])=>`<div class="metric"><div class="label">${n}</div><div class="value ${k==="debt"?(S[k]>65?"negative":""):S[k]>70?"positive":S[k]<35?"negative":""}">${Number(S[k]).toFixed(k==="gdp"?1:0)}<small style="font-size:11px;color:#9aabc0">${u}</small></div><div class="delta">${deltaLabel(k)}</div></div>`).join("");
- let score=calcScore();document.getElementById("scoreText").textContent=score+" / 100";document.getElementById("scoreBar").style.width=score+"%";
- document.getElementById("careerText").textContent=`${S.quartersInRank} / 4 个季度`;document.getElementById("careerBar").style.width=(S.quartersInRank/4*100)+"%";
- document.getElementById("actionRemain").textContent="剩余行动："+S.actions;
- document.getElementById("quarterStatus").textContent=S.actions>0?"本季度仍有决策机会。注意政策的财政成本与执行周期。":"本季度行动已用完，可以推进时间，结算政策效果。";
- document.getElementById("logs").innerHTML=S.logs.length?S.logs.map(x=>`<div class="log"><i class="dot"></i><div><b>${x.title} · ${x.date}</b><p>${x.desc}</p></div></div>`).join(""):'<p class="info">暂无简报。采取行动后，系统会记录政策与结果。</p>';
- document.getElementById("careerPanel").innerHTML=`<div class="progressrow"><span>当前岗位</span><b>${ranks[S.rank]}</b></div><div class="progressrow"><span>当前层级</span><b>${locations[S.rank]}</b></div><div class="progressrow"><span>晋升条件</span><b>综合评价≥65，群众满意度≥50</b></div><p class="info">晋升并非自动发生。任期、治理绩效、廉洁规范和组织评价共同决定发展机会。</p>`;
+ document.getElementById("dateTop").textContent=`${S.year}年 · ${["第一","第二","第三","第四"][S.q-1]}季度`;
+ document.getElementById("rankTop").textContent=ranks[S.rank];
+ document.getElementById("nameChip").textContent="玩家："+S.name;
+ document.getElementById("placeChip").textContent="东江省 · 临江市 · 青河县";
+ document.getElementById("metrics").innerHTML=metricHTML(["approval","trust","gdp","employment","fiscal","debt","services","environment"]);
+ document.getElementById("policyMetrics").innerHTML=metricHTML(["approval","gdp","employment","fiscal"]);
+ document.getElementById("econMetrics").innerHTML=metricHTML(["gdp","employment","fiscal","debt"]);
+ let sc=score();document.getElementById("scoreText").textContent=sc+" / 100";document.getElementById("scoreBar").style.width=sc+"%";
+ document.getElementById("tenureText").textContent=S.tenure+" / 4 季度";document.getElementById("tenureBar").style.width=(S.tenure/4*100)+"%";
+ document.getElementById("actionsLeft").textContent="剩余行动："+S.actions;
+ document.getElementById("quarterStatus").textContent=S.actions>0?"仍有主要行动机会。注意政策成本、执行能力与延迟效果。":"主要行动已用完，可以推进季度结算。";
+ document.getElementById("greeting").textContent=`${S.name}，你正在参与青河县基层治理`;
+ document.getElementById("logs").innerHTML=S.logs.length?S.logs.map(x=>`<div class="log"><i class="dot"></i><div><b>${x.title} · ${x.date}</b><p>${x.desc}</p></div></div>`).join(""):'<div class="empty">暂无简报。</div>';
+ document.getElementById("issueBox").innerHTML=currentIssue();
+ document.getElementById("orgFeedback").innerHTML=feedbackHTML();
+ document.getElementById("budgetBreakdown").innerHTML=`<div class="listrow"><span>可用预算指数</span><b>${S.budget}/100</b></div><div class="bar"><i style="width:${S.budget}%"></i></div><div class="listrow"><span>财政健康</span><b>${S.fiscal}/100</b></div><div class="listrow"><span>债务压力</span><b>${S.debt}/100</b></div><div class="listrow"><span>预算原则</span><span>量入为出、绩效约束、公开监督</span></div>`;
+ document.getElementById("myAssessment").innerHTML=`<div class="listrow"><span>综合治理评价</span><b>${sc}/100</b></div><div class="listrow"><span>群众满意度</span><b>${S.approval}</b></div><div class="listrow"><span>依法行政与廉洁</span><b>${S.integrity}</b></div><div class="listrow"><span>财政纪律</span><b>${S.fiscal}</b></div><p class="muted">考核结果须结合目标完成情况、程序合规、实地核验和责任边界，不以单一增速决定。</p>`;
+ document.getElementById("leaderAssessment").innerHTML=`<div class="listrow"><span>上级年度目标完成度</span><b>${Math.round((sc+S.trust)/2)} / 100</b></div><div class="listrow"><span>上级关注重点</span><span>${S.debt>60?"债务风险与预算执行":S.approval<50?"群众诉求与公共服务":"稳就业与项目绩效"}</span></div><div class="listrow"><span>领导责任</span><span>目标设定、资源配置、监督检查与纠偏</span></div><p class="muted">上级领导评价并非玩家可直接操纵；将依据下级治理表现、任务合理性与组织协调质量形成反馈。</p>`;
+ document.getElementById("history").innerHTML=S.history.length?S.history.map(h=>`<div class="log"><i class="dot"></i><div><b>${h.name} · ${h.date}</b><p>${h.detail}</p></div></div>`).join(""):'<div class="empty">尚无政策档案。</div>';
+ document.getElementById("meetings").innerHTML=S.meetings.length?S.meetings.map(h=>`<div class="log"><i class="dot"></i><div><b>${h.title} · ${h.date}</b><p>${h.desc}</p></div></div>`).join(""):'<div class="empty">暂无会议纪要。重大预算与公共项目议题会生成会商记录。</div>';
  save();
 }
-function deltaLabel(k){let v=S.lastChanges[k];return v===undefined?"基准指标":(v>=0?`较上季 +${v}`:`较上季 ${v}`)}
-function calcScore(){return Math.round(clamp(S.approval*.18+S.trust*.12+S.gdp*2.1+S.employment*.13+S.fiscal*.12+(100-S.debt)*.08+S.services*.12+S.environment*.08+S.integrity*.1))}
-const actions={
- economy:{title:"产业与就业",desc:"如何推动辖区经济发展？不同政策在增长、就业、财政和环境之间存在权衡。",items:[
- ["稳就业与小微企业纾困","财政支出适中，优先稳定就业和市场主体。",{employment:5,approval:3,fiscal:-3,gdp:.2}],
- ["产业园区与基础设施","短期投资拉动明显，但增加财政压力并存在项目风险。",{gdp:1.1,employment:2,fiscal:-7,debt:5,environment:-2}],
- ["职业教育与产业升级","见效较慢，改善技能供给和中长期生产率。",{employment:3,services:2,gdp:.5,fiscal:-3,trust:2}],
- ["优化营商环境与公平竞争","减少不合理审批，强化规则透明和企业平等准入。",{gdp:.5,employment:2,integrity:3,trust:3,approval:2}]
- ]},
- livelihood:{title:"民生公共服务",desc:"公共服务改善能增强社会信任，但需要稳定、可持续的财政安排。",items:[
- ["基层医疗补短板","提升基层医疗可及性，重点改善偏远社区服务。",{services:6,approval:4,fiscal:-5,trust:2}],
- ["义务教育资源均衡","改善薄弱学校条件，缩小城乡公共服务差距。",{services:5,approval:3,fiscal:-5,trust:2}],
- ["保障性住房与租赁支持","缓解住房负担，项目需做好需求评估与资金监管。",{approval:4,services:3,fiscal:-6,debt:2}],
- ["完善社会救助与养老服务","提高困难群体保障可及性，增强社会安全网。",{approval:5,services:4,fiscal:-5,trust:2}]
- ]},
- finance:{title:"财政与预算",desc:"财政健康既取决于收入，也取决于支出结构、预算透明和债务约束。",items:[
- ["开展全口径预算审查","梳理部门预算、专项资金和绩效目标，强化公开监督。",{fiscal:5,integrity:5,trust:3,approval:1}],
- ["压减低效一般性支出","清理低效项目和重复支出，避免简单削减基本公共服务。",{fiscal:6,services:-1,trust:1}],
- ["培育长期税源","支持合规产业与就业增长，短期财政改善有限。",{gdp:.4,fiscal:3,employment:2,trust:1}],
- ["建立债务风险预警机制","核查隐性风险、规范融资和项目现金流评估。",{debt:-7,fiscal:3,integrity:3,trust:2}]
- ]},
- supervision:{title:"监督与行政效能",desc:"监督的目标是纠正问题、保护公共资源，并形成可核验的责任链条。",items:[
- ["开展重点领域专项审计","核验项目立项、招投标、资金拨付与绩效结果。",{integrity:7,fiscal:2,trust:3,approval:1}],
- ["推进政务信息公开","公开预算摘要、项目进度和服务标准，接受社会监督。",{trust:6,integrity:3,approval:3}],
- ["建立群众诉求闭环机制","对诉求登记、分派、办理和反馈进行全流程跟踪。",{approval:5,services:2,trust:3}],
- ["精简重复报表与形式主义","减少无效填报，把基层时间还给公共服务。",{trust:4,services:2,employment:1}]
- ]},
- environment:{title:"生态与安全",desc:"发展质量不仅看增长速度，也要考虑生态承载力和公共安全。",items:[
- ["重点污染源治理","加强排放监管和设施改造，短期增加企业合规成本。",{environment:7,gdp:-.2,approval:2,fiscal:-3}],
- ["推进清洁能源与节能改造","兼顾产业升级和能源效率，投资回收周期较长。",{environment:4,gdp:.3,fiscal:-4,trust:2}],
- ["开展安全生产隐患排查","强化风险清单、整改复核和应急演练。",{trust:3,approval:2,fiscal:-2,integrity:2}],
- ["完善防灾减灾体系","加强基层预警、应急物资与社区韧性。",{services:2,trust:2,fiscal:-3,approval:2}]
- ]},
- personnel:{title:"干部队伍建设",desc:"组织能力来自专业素养、依法行政、担当作为和有效监督。",items:[
- ["干部专业能力培训","围绕预算、项目管理、公共服务和依法行政开展培训。",{trust:3,services:2,integrity:2,fiscal:-2}],
- ["推进岗位轮换与回避制度","降低利益固化风险，提升跨部门协同能力。",{integrity:4,trust:2,approval:1}],
- ["建立多维度绩效考核","将民生、财政可持续性、生态和群众评价纳入考核。",{trust:4,services:2,approval:2}],
- ["完善容错纠错与责任追究","区分探索失误、失职失责与违规行为，规范问责程序。",{trust:3,integrity:3,approval:1}]
- ]}
-};
-function openAction(key){if(S.actions<=0){modal("本季度行动已用完","请结束本季度，进入下一季度后继续制定政策。",[]);return}let a=actions[key];let body=`<button class="close" onclick="closeModal()">×</button><div class="eyebrow">POLICY DECISION</div><h2>${a.title}</h2><p>${a.desc}</p>`+a.items.map((it,i)=>`<button class="choice" onclick="choosePolicy('${key}',${i})"><b>${it[0]}</b><small>${it[1]}</small></button>`).join("");show(body)}
-function choosePolicy(key,i){let a=actions[key],it=a.items[i],changes=it[2];let before={};Object.keys(changes).forEach(k=>{before[k]=S[k];S[k]=k==="gdp"?Math.round((S[k]+changes[k])*10)/10:clamp(S[k]+changes[k]);S.lastChanges[k]=Math.round((S[k]-before[k])*10)/10});S.actions--;S.policyCount++;addLog("政策实施："+it[0],it[1]);S.history.unshift({date:`${S.year}Q${S.q}`,name:it[0],effects:Object.entries(changes).map(([k,v])=>`${metricDefs.find(m=>m[0]===k)?.[1]||k} ${v>0?"+":""}${v}`).join("、")});S.history=S.history.slice(0,30);closeModal();render()}
-function nextQuarter(){if(S.actions>0){modal("还有行动机会","本季度还有 "+S.actions+" 项行动未使用。你也可以直接结束季度，但未使用的行动不会保留。",[{label:"仍然结束季度",fn:"confirmNext()"},{label:"返回继续决策",fn:"closeModal()"}]);return}confirmNext()}
-function confirmNext(){closeModal();let old={};metricDefs.forEach(([k])=>old[k]=S[k]);S.quartersInRank++;S.approval=clamp(S.approval+(S.services>65?1:0)+(S.debt>70?-2:0));S.trust=clamp(S.trust+(S.integrity>70?1:0));S.gdp=Math.round((S.gdp+(S.employment>70?.12:-.08)-(S.debt>75?.15:0))*10)/10;S.fiscal=clamp(S.fiscal+(S.debt<40?1:-1));S.employment=clamp(S.employment+(S.gdp>5?1:0));S.debt=clamp(S.debt+(S.fiscal<35?2:0)-1);S.lastChanges={};metricDefs.forEach(([k])=>S.lastChanges[k]=Math.round((S[k]-old[k])*10)/10);
- let event=events[(S.year*7+S.q*3+S.policyCount)%events.length];event.apply();addLog(event.title,event.desc);
- if(S.q===4){let sc=calcScore();addLog("年度综合考核",`本年度综合治理评价为 ${sc} 分。${sc>=70?"总体表现良好。":sc>=55?"达到基本要求，但仍有短板。":"部分关键指标未达预期，需要制定整改方案。"}`);if(sc>=70&&S.approval>=50&&S.integrity>=50&&S.rank<11){if(S.quartersInRank>=4){S.rank++;S.quartersInRank=0;addLog("职务调整",`经组织考察与综合研判，你晋升至：${ranks[S.rank]}。`);}}else if(sc<45){S.trust=clamp(S.trust-3);addLog("考核提醒","部分指标明显落后，组织要求提交专项整改报告。")}}
- S.q++;if(S.q>4){S.q=1;S.year++}S.actions=2;render()}
-const events=[
- {title:"企业订单下降",desc:"部分制造企业反映外需疲弱，就业稳定面临压力。",apply(){S.employment=clamp(S.employment-2);S.gdp=Math.round((S.gdp-.2)*10)/10;}},
- {title:"基层医疗需求增加",desc:"老龄人口增长使基层医疗与养老服务承压。",apply(){S.services=clamp(S.services-1);S.approval=clamp(S.approval-1);}},
- {title:"审计发现项目资料不完整",desc:"一项公共工程的验收与付款资料需要补充核验。",apply(){S.integrity=clamp(S.integrity-2);S.trust=clamp(S.trust-1);}},
- {title:"青年就业服务反馈良好",desc:"职业介绍与技能培训帮助部分求职者实现就业。",apply(){S.employment=clamp(S.employment+1);S.approval=clamp(S.approval+1);}},
- {title:"极端天气预警",desc:"气象部门提示汛期风险上升，需关注基层应急准备。",apply(){S.environment=clamp(S.environment-1);}},
- {title:"群众建议公开预算",desc:"社区代表建议公开民生项目预算和进度，提升政策可理解性。",apply(){if(S.trust>55)S.approval=clamp(S.approval+1);}}
+function currentIssue(){let i=issues[(S.year+S.q+S.policyCount)%issues.length];if(S.issueDone)return '<p class="muted">本季度重点议题已处理。其他行动可从总览进入。</p>';return `<span class="tag">${i.type}</span><h3 style="font-size:15px;margin:9px 0 4px">${i.title}</h3><p class="muted">${i.context}</p><p><b>相关部门意见</b></p>${i.views.map(v=>`<div class="listrow"><span>${v[0]}</span><span>${v[1]}</span></div>`).join("")}<button class="btn primary full" onclick="openIssue()">召开专题协调会并决策</button>`}
+const issues=[
+{type:"财政与民生",title:"县级财政收入承压，基层公共服务支出刚性上升",context:"土地相关收入回落，部分项目资金拨付放缓。基层学校希望保留设备更新预算，财政部门建议压减一般性支出，人大代表提出应公开预算调整依据。",views:[["财政部门","先压减低效项目，严控新增支出"],["教育部门","设备更新延后会影响教学质量"],["人大代表联络机构","关注预算调整程序与民生支出保障"]]},
+{type:"产业与就业",title:"重点企业提出扩建申请，但用工与环保方案尚不完整",context:"企业预计扩建后增加岗位，但需要园区配套投入。生态环境部门要求补充排放评估，财政部门担心基础设施投入回收周期过长。",views:[["产业部门","支持项目落地，稳住就业与税源"],["生态环境部门","先完成评估和治理承诺"],["财政部门","要求分期投资并设置绩效节点"]]},
+{type:"公共服务",title:"城乡医疗资源配置出现争议",context:"县城医院申请扩建，偏远乡镇则要求增加巡诊与基层设备。两者都具有公共价值，但本年度新增预算有限。",views:[["卫健部门","县医院扩容可提升急危重症承接能力"],["乡镇代表","基层可及性不足，群众往返成本高"],["财政部门","建议分期安排并评估单位服务成本"]]},
+{type:"治理与监督",title:"审计发现一项工程项目存在验收资料缺项",context:"项目主体工程已投入使用，但部分验收材料不完整。主管部门称属于档案归集滞后，审计机关要求核验工程质量、合同履约与资金支付依据。",views:[["项目主管部门","建议限期补齐资料，避免影响正常使用"],["审计机关","应先核验事实与资金链，再作责任判断"],["人大代表","要求公开整改进度和复核结论"]]}
 ];
-function modal(title,desc,buttons=[]){show(`<button class="close" onclick="closeModal()">×</button><div class="eyebrow">NOTICE</div><h2>${title}</h2><p>${desc}</p>${buttons.map(b=>`<button class="choice" onclick="${b.fn}"><b>${b.label}</b></button>`).join("")}`)}
-function show(html){document.getElementById("modal").innerHTML=html;document.getElementById("overlay").classList.add("show")}
-function closeModal(){document.getElementById("overlay").classList.remove("show")}
-function openReport(){let score=calcScore();show(`<button class="close" onclick="closeModal()">×</button><div class="eyebrow">QUARTERLY BRIEFING</div><h2>治理工作报告</h2><p>当前综合治理评价：<b style="color:var(--gold)">${score}/100</b></p><p>群众满意度 ${S.approval} · 组织信任 ${S.trust} · 经济增速 ${S.gdp}% · 财政健康 ${S.fiscal} · 债务压力 ${S.debt}</p><h3 style="font-size:14px">近期政策记录</h3>${S.history.length?S.history.map(h=>`<div class="log"><i class="dot"></i><div><b>${h.name} · ${h.date}</b><p>${h.effects}</p></div></div>`).join(""):'<p>尚无政策记录。</p>'}`)}
-function openMap(){show(`<button class="close" onclick="closeModal()">×</button><div class="eyebrow">ADMINISTRATIVE PROFILE</div><h2>辖区概况</h2><p>东江省—临江市—青河县—溪桥镇</p><div class="panel"><b>辖区人口</b><p>约 4.2 万人。县域经济以装备制造、农产品加工和现代服务业为主。</p><b>主要治理矛盾</b><p>产业结构偏传统、青年就业压力、城乡医疗资源差距、地方财政空间有限。</p><b>关键利益相关方</b><p>居民社区、企业与行业协会、基层学校和医疗机构、县级职能部门、人大代表与社会监督力量。</p></div><p class="info">随着职务变化，你的行政辖区和政策权限将逐步扩大。此版本先提供核心决策循环。</p>`)}
-function openCareer(){show(`<button class="close" onclick="closeModal()">×</button><div class="eyebrow">CAREER TRACK</div><h2>仕途晋升路径</h2>${ranks.map((r,i)=>`<div class="log"><i class="dot" style="background:${i<=S.rank?'var(--gold)':'#53657c'}"></i><div><b>${i+1}. ${r} ${i===S.rank?'（当前）':i<S.rank?'（已历任）':''}</b><p>${i===0?'基层执行与公共服务':i<4?'县域部门协同与政策落实':i<8?'地级市综合治理与区域协调':i<11?'省级战略、财政与跨区域统筹':'国家层面政策协调与公共治理'}</p></div></div>`).join("")}<p class="info">晋升不是简单累计点击。需要经历完整考核周期，并维持治理质量、群众满意度与廉洁规范。</p>`)}
-function resetGame(){if(confirm("确定重置全部游戏进度？")){localStorage.removeItem("guantu_save");S=structuredClone(defaults);addLog("新任报到","你来到溪桥镇综合办公室，开始第一段基层治理经历。");render()}}
-if(!S.logs.length)addLog("新任报到","你来到溪桥镇综合办公室。县里要求各乡镇在本季度提交一份基层治理重点工作清单。");
-render();
+function openIssue(){let i=issues[(S.year+S.q+S.policyCount)%issues.length];let opts=[["A","优先保障当前需求","短期效果明显，但可能挤压其他预算或增加后续压力。"],["B","暂缓投入并补充论证","降低决策风险，但可能延误服务或投资窗口。"],["C","分阶段实施并设置公开评估节点","兼顾多方诉求，但协调成本较高、见效较慢。"]];showModal(`<div class="modalhead"><span class="eyebrow">COUNTY POLICY CONFERENCE</span><button class="close" onclick="closeModal()">×</button></div><h2>${i.title}</h2><p>${i.context}</p><h3 style="font-size:13px">会议意见</h3>${i.views.map(v=>`<div class="listrow"><b>${v[0]}</b><span>${v[1]}</span></div>`).join("")}<h3 style="font-size:13px;margin-top:14px">县级协调方案</h3>${opts.map((o,n)=>`<button class="choice" onclick="resolveIssue(${n})"><b>${o[0]} · ${o[1]}</b><small>${o[2]}</small></button>`).join("")}`)}
+function resolveIssue(n){let effects=[{fiscal:-5,approval:2,trust:-1},{fiscal:2,approval:-2,trust:1},{fiscal:-2,approval:1,trust:3}][n];applyEffects(effects);S.actions=Math.max(0,S.actions-1);S.issueDone=true;let labels=["优先保障当前需求","暂缓投入并补充论证","分阶段实施并设置公开评估节点"];let i=issues[(S.year+S.q+S.policyCount)%issues.length];S.meetings.unshift({title:"县级专题协调会："+i.title,date:`${S.year}年Q${S.q}`,desc:`形成方案：${labels[n]}。已记录部门意见、预算权衡和后续评估要求。`});S.history.unshift({name:labels[n],date:`${S.year}年Q${S.q}`,detail:"专题议题："+i.title+"；决策后果将随季度结算逐步体现。"});addLog("专题会议形成决策",labels[n]+"；不同部门意见已记录，后续需跟踪执行效果。");closeModal();render()}
+const policies={
+economy:{title:"产业与就业",desc:"产业政策要考虑生产率、就业质量、财政乘数和外部性。",items:[["稳就业与小微企业纾困","短期稳定就业和市场主体；需要财政补贴，可能延缓低效率企业出清。",{employment:5,approval:3,fiscal:-3,gdp:.2,budget:-4}],["建设产业园区与配套设施","可能拉动投资和税源；前期资本开支高，存在需求预测偏差与债务风险。",{gdp:1.0,employment:2,fiscal:-5,debt:4,budget:-7,environment:-2}],["职业教育与技能提升","短期见效较慢，改善劳动力匹配和中长期生产率。",{employment:3,services:2,gdp:.4,trust:2,budget:-3}],["优化公平竞争与涉企服务","减少制度性交易成本，但需要清理部门惯例并承担改革协调成本。",{gdp:.4,employment:2,integrity:3,trust:3,approval:1,budget:-1}]]},
+livelihood:{title:"公共服务",desc:"公共服务改善具有长期社会收益，但预算约束要求确定优先顺序。",items:[["优先补齐乡镇基层医疗","改善服务可及性；县城医院扩建可能因此延后。",{services:5,approval:4,trust:2,fiscal:-3,budget:-4}],["扩充县城医院能力","提高急危重症承接能力；偏远地区居民仍面临距离成本。",{services:3,approval:1,fiscal:-4,budget:-5}],["教育资源向薄弱学校倾斜","促进机会公平；短期需要教师配置和校舍改造投入。",{services:4,approval:3,trust:2,fiscal:-4,budget:-4}],["完善养老与社会救助","增强社会安全网；需要稳定经常性支出来源。",{approval:4,services:4,fiscal:-4,budget:-4}]]},
+budget:{title:"预算与债务",desc:"预算决策需区分一次性资本支出与持续性经常支出，防止以短期融资掩盖长期成本。",items:[["压减低效一般性支出","改善当期财政空间；若识别不准，可能误伤必要行政服务。",{fiscal:5,budget:5,trust:1,services:-1}],["开展项目绩效复核","暂停低回报项目，释放资金；复核会延缓部分项目进度。",{fiscal:4,debt:-2,integrity:3,budget:2,trust:2}],["保留重点项目并分期拨款","维持投资连续性；短期财政空间仍然紧张。",{gdp:.3,employment:1,fiscal:-2,debt:2,budget:-3}],["公开预算调整与债务风险","提升透明度和监督质量；可能暴露过去预算安排中的问题。",{trust:4,integrity:4,fiscal:1,budget:-1}]]},
+environment:{title:"生态与安全",desc:"环境治理存在外部性与跨期收益；安全投入的价值也不能只按短期产出衡量。",items:[["对重点污染源开展限期整改","改善环境质量；企业合规成本上升，短期产出可能承压。",{environment:6,gdp:-.2,approval:2,budget:-3}],["推进节能改造与清洁生产","长期降低能耗与污染；前期投资和技术适配成本较高。",{environment:4,gdp:.2,budget:-4,trust:1}],["开展安全风险排查与复核","减少事故风险；需投入专业人员，避免运动式检查。",{integrity:2,trust:3,approval:1,budget:-2}],["暂缓部分高风险项目","降低潜在损失；可能影响投资预期与岗位增长。",{environment:3,debt:-1,employment:-1,approval:-1,budget:1}]]},
+organization:{title:"组织协调",desc:"组织管理要处理委托代理、信息不对称、部门壁垒与基层执行负担。",items:[["建立跨部门联合专班","提高协同速度；可能增加会议成本和职责交叉。",{trust:3,services:1,budget:-1}],["下放部分执行权限","提高基层响应速度；需同步建立授权清单和审计机制。",{trust:2,services:2,integrity:-1,budget:0}],["精简重复报表与检查","降低基层事务负担；上级短期内可能担心信息掌握不足。",{trust:4,services:2,approval:1,budget:0}],["开展干部专业培训与岗位轮换","改善专业能力和组织韧性；短期占用工作时间。",{integrity:2,trust:2,services:1,budget:-2}]]},
+supervision:{title:"监督与公开",desc:"监督制度应核验事实、明确权限、保障程序，并形成整改闭环。",items:[["提请人大常委会听取专项报告","强化预算与民生监督；需要准备完整资料并回应询问。",{trust:4,integrity:3,approval:2,budget:-1}],["委托审计机关开展专项审计","核验资金、合同和绩效；可能发现问题并要求整改。",{integrity:5,fiscal:2,trust:2,budget:-2}],["公开重点项目进度与预算摘要","提升可监督性；信息公开需确保准确、及时且保护依法不公开内容。",{trust:4,approval:3,integrity:2,budget:-1}],["建立群众诉求办理反馈机制","改善服务回应；需要跨部门数据和持续跟踪。",{approval:4,services:2,trust:2,budget:-1}]]}
+};
+function openPolicy(key){if(S.actions<=0){showModal("本季度行动已用完","请推进季度结算，下一季度将恢复行动次数。");return}let a=policies[key];showModal(`<div class="modalhead"><span class="eyebrow">POLICY OPTION</span><button class="close" onclick="closeModal()">×</button></div><h2>${a.title}</h2><p>${a.desc}</p>${a.items.map((it,i)=>`<button class="choice" onclick="choosePolicy('${key}',${i})"><b>${i+1}. ${it[0]}</b><small>${it[1]}</small></button>`).join("")}`)}
+function choosePolicy(key,i){if(S.actions<=0)return;let it=policies[key].items[i];applyEffects(it[2]);S.actions--;S.policyCount++;S.history.unshift({name:it[0],date:`${S.year}年Q${S.q}`,detail:it[1]});S.history=S.history.slice(0,30);addLog("政策决定："+it[0],it[1]);closeModal();render()}
+function applyEffects(e){Object.entries(e).forEach(([k,v])=>{if(k==="gdp")S[k]=Math.round((S[k]+v)*10)/10;else S[k]=clamp(S[k]+v)})}
+function feedbackHTML(){let a=S.debt>60?"财政部门要求控制新增债务并复核项目现金流。": "财政部门建议继续跟踪预算执行进度。";let b=S.approval<50?"人大代表联络渠道收到较多公共服务诉求。":"人大代表建议保持预算公开与民生项目绩效跟踪。";let c=S.integrity<50?"审计机关要求对重点项目开展整改复核。":"审计机关建议完善合同、验收和绩效资料归档。";return [a,b,c].map(x=>`<div class="log"><i class="dot"></i><div><p>${x}</p></div></div>`).join("")}
+function advanceQuarter(){if(S.actions>0&&!confirm(`还有 ${S.actions} 项行动未使用，确定结束本季度？`))return;let old={};metricDefs.forEach(([k])=>old[k]=S[k]);S.tenure++;let vol=S.volatility==="low"?.5:S.volatility==="high"?1.5:1;S.gdp=Math.round((S.gdp+(S.employment>65?.12:-.12)*vol-(S.debt>70?.12:0))*10)/10;S.fiscal=clamp(S.fiscal+(S.debt<45?1:-1));S.employment=clamp(S.employment+(S.gdp>4.5?1:-1));S.debt=clamp(S.debt+(S.budget<40?2:0)-(S.fiscal>60?1:0));S.approval=clamp(S.approval+(S.services>65?1:0)+(S.debt>70?-1:0));S.trust=clamp(S.trust+(S.integrity>65?1:0));S.budget=clamp(S.budget+2-(S.debt>65?2:0));let ev=events[(S.year*3+S.q+S.policyCount)%events.length];if(S.eventRate==="high"||S.policyCount%2===0)ev.apply();addLog(ev.title,ev.desc);
+ if(S.q===4){let sc=score();addLog("年度综合考核",`年度综合评价 ${sc}/100。考核将结合治理结果、依法行政、群众反馈和财政可持续性。`);if(sc>=68&&S.approval>=50&&S.integrity>=50&&S.tenure>=4&&S.rank<8){S.rank++;S.tenure=0;addLog("岗位调整","经年度考核、组织考察和任职程序，你获得新的岗位历练机会："+ranks[S.rank]);}else if(sc<48){S.trust=clamp(S.trust-2);addLog("整改通知","上级要求提交问题清单、责任分工和整改时限，并接受后续复核。")}}
+ S.q++;if(S.q>4){S.q=1;S.year++}S.actions=2;S.issueDone=false;render();showModal("季度结算完成",`时间推进至 ${S.year} 年第 ${S.q} 季度。经济指标存在滞后效应，政策影响会在后续季度继续体现。`)}
+const events=[
+{title:"县域企业订单波动",desc:"部分制造企业订单减少，就业服务部门建议跟踪用工变化。",apply(){S.employment=clamp(S.employment-2);S.gdp=Math.round((S.gdp-.2)*10)/10}},
+{title:"基层医疗服务需求上升",desc:"偏远乡镇就诊需求增加，卫生部门提出优化巡诊安排。",apply(){S.services=clamp(S.services-1);S.approval=clamp(S.approval-1)}},
+{title:"审计发现项目资料缺项",desc:"一项公共工程的验收与付款资料需要补充核验，暂不预设责任结论。",apply(){S.integrity=clamp(S.integrity-1)}},
+{title:"职业技能培训反馈良好",desc:"部分求职者通过技能培训实现岗位转换，就业服务评价改善。",apply(){S.employment=clamp(S.employment+1);S.approval=clamp(S.approval+1)}},
+{title:"强降雨天气预警",desc:"气象部门提示汛期风险上升，需关注基层应急准备和重点设施。",apply(){S.environment=clamp(S.environment-1);S.budget=clamp(S.budget-1)}},
+{title:"人大代表提出预算公开建议",desc:"代表建议以通俗方式公开民生项目预算、进度与绩效目标。",apply(){if(S.trust>45)S.approval=clamp(S.approval+1)}}
+];
+function openAssessment(){showModal("提交季度工作报告",`<p>当前综合评价：${score()}/100。请形成问题清单，列出尚未完成事项、预算偏差和群众诉求，并提交上级部门审阅。</p><div class="field"><label>工作报告摘要</label><textarea id="reportText" placeholder="填写本季度主要工作、困难与整改措施"></textarea></div><button class="btn primary full" onclick="submitAssessment()">提交报告并记录</button>`)}
+function submitAssessment(){let t=document.getElementById("reportText").value.trim()||"提交了季度治理工作报告，列明政策进展与待整改事项。";S.history.unshift({name:"季度工作报告",date:`${S.year}年Q${S.q}`,detail:t});addLog("工作报告已提交",t);closeModal();render()}
+function saveProfile(){S.name=document.getElementById("setName").value.trim()||"林知远";S.age=Math.max(18,Math.min(60,Number(document.getElementById("setAge").value)||28));S.edu=document.getElementById("setEdu").value;S.major=document.getElementById("setMajor").value;S.origin=document.getElementById("setOrigin").value;addLog("个人档案更新",`角色资料已更新：${S.name}，${S.edu}，${S.major}。`);render();alert("个人档案已保存。")}
+function saveOptions(){S.eventRate=document.getElementById("eventRate").value;S.volatility=document.getElementById("volatility").value;save();alert("模拟设置已保存。")}
+function resetGame(){if(confirm("确定清除本设备上的全部游戏存档并重新开始？")){localStorage.removeItem("guantu_v2");S=structuredClone(base);addLog("新任报到","你来到青河县基层岗位，开始新的任期。");render();showView("home")}}
+function showModal(content){document.getElementById("modal").innerHTML=content;document.getElementById("modalback").classList.add("show")}
+function closeModal(){document.getElementById("modalback").classList.remove("show")}
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));window.scrollTo(0,0)}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-view]");if(b)showView(b.dataset.view)});
+function initSettings(){["setName","setAge","setEdu","setMajor","setOrigin","eventRate","volatility"].forEach((id)=>{let el=document.getElementById(id),k={setName:"name",setAge:"age",setEdu:"edu",setMajor:"major",setOrigin:"origin",eventRate:"eventRate",volatility:"volatility"}[id];if(el)el.value=S[k]})}
+if(!S.logs.length)addLog("新任报到","你来到青河县基层岗位。县里要求各单位提交本季度治理重点清单。");
+initSettings();render();
 </script>
 </body>
 </html>
